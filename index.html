@@ -16,12 +16,31 @@
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular.min.js"></script>
 	
-	<script src="scripts/checklist-model.js"></script>	
-	<script src="scripts/planner.js"></script>
+	<script src="./scripts/checklist-model.js"></script>	
+	<script src="./scripts/planner.js?v=locfix"></script>
+
+<style>
+.loc_badge{
+	position:absolute;
+	right:2px;
+	top:2px;
+	font-size:10px;
+	line-height:12px;
+	padding:1px 4px;
+	border-radius:10px;
+	background:rgba(0,0,0,0.55);
+	color:#fff;
+}
+.plan{ position:relative; }
+.loc_inline{ opacity:0.7; font-size: 0.9em; }
+</style>
+
 </head>
 <body ng-app="planner_app" ng-controller="planner_controller as self" ng-class="{'sidebar_open': self.sidebar.mode != ''}">
 	
-	<!-- [HEADER] -->
+	
+	<div class="mobile-warning">Portrait mode works best with the calendar in two columns. Landscape gives you the full 7-day view.</div>
+<!-- [HEADER] -->
 	<header>
 		<img src="images/logo.png" class="logo">
 		<div class="page_title">Crop Planner</div>
@@ -46,16 +65,26 @@
 					</div>
 					<div class="farm_picker">
 						<div class="btn btn-default" ng-click="self.toggle_mode()">
-							<img ng-src="{{self.cfarm().get_image()}}">
+							<img ng-src="{{self.view_image()}}">
 						</div>
 					</div>
 					<div class="year_info">
 						<div class="yi_name">Year {{self.cyear.index+1}}, {{self.cseason.name}}</div>
-						<div class="yi_farmtype">{{self.cmode}}</div>
+						<div class="yi_farmtype">{{self.view_label()}}</div>
+					</div>
+					<!-- Mobile-only compact stat strip -->
+					<div class="mobile-stat-strip hidden-sm hidden-md hidden-lg">
+						<span><i class="fa fa-tint"></i> {{self.cfarm().totals.season[self.cseason.index].get_plantings(1)}}</span>
+						<span><i class="fa fa-pagelines"></i> {{self.cfarm().totals.season[self.cseason.index].get_harvests(1)}}</span>
+						<span><i class="fa fa-bar-chart"></i>
+							<span ng-show="self.cfarm().totals.season[self.cseason.index].profit.min==self.cfarm().totals.season[self.cseason.index].profit.max">{{self.cfarm().totals.season[self.cseason.index].profit.min>0 && '+' || ''}}{{self.cfarm().totals.season[self.cseason.index].get_profit(1)}}g</span>
+							<span ng-show="self.cfarm().totals.season[self.cseason.index].profit.min!=self.cfarm().totals.season[self.cseason.index].profit.max">{{self.cfarm().totals.season[self.cseason.index].get_profit(1)}}–{{self.cfarm().totals.season[self.cseason.index].get_profit(1,1)}}g</span>
+						</span>
+						<span class="mobile-clear-btn" ng-click="self.clear_season(self.cseason)"><i class="fa fa-trash"></i> Clear</span>
 					</div>
 				</div>
 				
-				<div class="col-md-6 col-xs-8">
+				<div class="col-md-6 hidden-xs col-xs-8">
 					<div class="season_stats">
 						<table class="table table-striped">
 							<tbody>
@@ -85,7 +114,7 @@
 					</div>
 				</div>
 				
-				<div class="col-md-2 col-md-offset-1 col-xs-4 clear_buttons">
+				<div class="col-md-2 col-md-offset-1 hidden-xs col-xs-4 clear_buttons">
 					<div class="btn btn-default btn-block" ng-click="self.clear_season(self.cseason)"><i class="fa fa-calendar"></i> Clear {{self.cseason.name}}</div>
 					<div class="btn btn-default btn-block" ng-click="self.clear_year(self.cyear)"><i class="fa fa-trash"></i> Clear Year</div>
 				</div>
@@ -98,7 +127,8 @@
 				<div class="col-xs-3" ng-repeat="season in self.seasons">
 					<div class="season" ng-class="{'active': season.id==self.cseason.id}" ng-click="self.set_season(season.index)">
 						<img ng-src="{{season.get_image()}}" class="image">
-						<div class="name">{{season.name}}</div>
+						<div class="name hidden-xs">{{season.name}}</div>
+						<div class="name visible-xs mobile-season-name">{{season.name.substring(0,2)}}</div>
 						
 						<div class="profit min hidden-xs" ng-show="self.cfarm().totals.season[season.index].profit.min==self.cfarm().totals.season[season.index].profit.max">
 							<div>{{self.cfarm().totals.season[season.index].profit.min>0 && '+' || ''}}{{self.cfarm().totals.season[season.index].get_profit(1)}}g</div>
@@ -127,49 +157,62 @@
 					<div class="day_name">Su</div>
 				</div>
 				<div class="day_container">
-					<div class="day" ng-repeat="date in self.days | limitTo:self.SEASON_DAYS:self.cseason.start-1" ng-click="self.open_plans(date)" ng-class="{'filled': self.cfarm().plans[date].length || self.cfarm().harvests[date].length}">
+					<div class="day" ng-repeat="date in self.days | limitTo:self.SEASON_DAYS:self.cseason.start-1" ng-click="self.open_plans(date)" ng-class="{'filled': self.calendar_plans(date).length || self.calendar_harvests(date).length, 'has-planting': self.calendar_plans(date).length > 0 && self.calendar_harvests(date).length == 0, 'has-harvest': self.calendar_plans(date).length == 0 && self.calendar_harvests(date).length > 0, 'has-both': self.calendar_plans(date).length > 0 && self.calendar_harvests(date).length > 0}">
 						
 						<div class="date_top">
 							<div class="date">
 								<span class="visible-xs">{{self.get_date(date, '%j%S - %l')}}</span>
 								<span class="hidden-xs">{{date%self.SEASON_DAYS>0 && date%self.SEASON_DAYS || self.SEASON_DAYS}}</span>
 							</div>
-							<div class="event" ng-show="self.events[date] && self.player.settings.show_events" title="{{self.events[date].get_text()}}">
-								<img ng-src="{{self.events[date].get_image()}}">
-								<span>{{self.events[date].get_text()}}</span>
+							<div class="event" ng-repeat="ev in self.events[date] | orderBy:['!festival','name']" ng-show="self.player.settings.show_events" title="{{ev.get_text()}}">
+								<img ng-src="{{ev.get_image()}}">
+								<span>{{ev.get_text()}}</span>
 							</div>
 						</div>
 						
-						<div ng-show="self.cfarm().plans[date].length" class="items">
+						<div ng-show="self.calendar_plans(date).length" class="items">
 							<div class="planting">
-								<div class="plan" ng-repeat="plan in self.cfarm().plans[date] | limitTo:4">
+								<div class="plan" ng-repeat="plan in self.calendar_plans(date) | limitTo:4">
 									<img ng-src="{{plan.crop.get_image(1)}}">
+									<div class="loc_badge" ng-class="'loc-badge-' + plan.location" title="{{plan.get_location_label()}}">{{plan.get_location_short()}}</div>
 									<div class="amount">x{{plan.amount}}</div>
+									<div class="fert-badge" ng-show="plan.fertilizer && !plan.fertilizer.is_none()" title="{{plan.fertilizer.name}}">
+										<img ng-src="{{plan.fertilizer.get_image()}}">
+									</div>
 								</div>
 							</div>
-							<div class="more" ng-show="self.cfarm().plans[date].length > 4">{{self.cfarm().plans[date].length-4}} more...</div>
+							<div class="more" ng-show="self.calendar_plans(date).length > 4"><a>{{self.calendar_plans(date).length-4}} more…</a></div>
 						</div>
 						
-						<div ng-show="self.cfarm().harvests[date].length">
+						<div ng-show="self.calendar_harvests(date).length">
 							<div class="harvesting">
-								<div class="plan" ng-repeat="harvest in self.cfarm().harvests[date] | limitTo:4">
+								<div class="plan" ng-repeat="harvest in self.calendar_harvests(date) | limitTo:4">
 									<img ng-src="{{harvest.crop.get_image()}}">
+									<div class="loc_badge" ng-class="'loc-badge-' + harvest.plan.location" title="{{harvest.plan.get_location_label()}}">{{harvest.plan.get_location_short()}}</div>
 									<div class="amount">x{{harvest.yield.min}}</div>
 								</div>
 							</div>
-							<div class="more" ng-show="self.cfarm().harvests[date].length > 4">{{self.cfarm().harvests[date].length-4}} more...</div>
+							<div class="more" ng-show="self.calendar_harvests(date).length > 4"><a>{{self.calendar_harvests(date).length-4}} more…</a></div>
 						</div>
 						
-						<div ng-show="self.cfarm().totals.day[date].profit.min || self.cfarm().totals.day[date].profit.max">
-							<div class="profit min" ng-show="self.cfarm().totals.day[date].profit.min==self.cfarm().totals.day[date].profit.max">
-								<div>{{self.cfarm().totals.day[date].profit.min>0 && '+' || ''}}{{self.cfarm().totals.day[date].get_profit(1)}}g</div>
+						<div ng-show="self.calendar_totals_day(date).profit.min || self.calendar_totals_day(date).profit.max">
+							<div class="profit min" ng-class="{'profit-pos': self.calendar_totals_day(date).profit.min > 0, 'profit-neg': self.calendar_totals_day(date).profit.min < 0}" ng-show="self.calendar_totals_day(date).profit.min==self.calendar_totals_day(date).profit.max">
+								<div>{{self.calendar_totals_day(date).profit.min>0 && '+' || ''}}{{self.calendar_totals_day(date).get_profit(1)}}g</div>
 							</div>
 							
-							<div class="profit" ng-show="self.cfarm().totals.day[date].profit.min!=self.cfarm().totals.day[date].profit.max">
+							<div class="profit" ng-class="{'profit-pos': self.calendar_totals_day(date).profit.min > 0, 'profit-neg': self.calendar_totals_day(date).profit.min < 0}" ng-show="self.calendar_totals_day(date).profit.min!=self.calendar_totals_day(date).profit.max">
 								<i class="asc_icon fa fa-sort-amount-asc"></i>
-								<div>{{self.cfarm().totals.day[date].profit.min>0 && '+' || ''}}{{self.cfarm().totals.day[date].get_profit(1)}}g</div>
-								<div>{{self.cfarm().totals.day[date].profit.max>0 && '+' || ''}}{{self.cfarm().totals.day[date].get_profit(1, 1)}}g</div>
+								<div>{{self.calendar_totals_day(date).profit.min>0 && '+' || ''}}{{self.calendar_totals_day(date).get_profit(1)}}g</div>
+								<div>{{self.calendar_totals_day(date).profit.max>0 && '+' || ''}}{{self.calendar_totals_day(date).get_profit(1, 1)}}g</div>
 							</div>
+						</div>
+
+						<!-- Quick-plant prompt: only on harvest-only days with no regrowable crops and a valid suggestion -->
+						<div class="quick-plant-prompt"
+							ng-show="self.calendar_harvests(date).length && !self.calendar_plans(date).length && !self.has_regrowth_on_day(date) && self.best_fit_crop(date)"
+							ng-click="self.quick_plant(date, $event)"
+							title="Plant {{self.best_fit_crop(date) && self.best_fit_crop(date).name}} — best profit for remaining days">
+							<i class="fa fa-leaf"></i> {{self.best_fit_crop(date) && self.best_fit_crop(date).name}}
 						</div>
 					</div>
 				</div>
@@ -221,11 +264,11 @@
 							<table class="table table-condensed crops">
 								<thead>
 									<tr>
-										<th ng-click="self.ci_set_sort('name')" colspan="2">Crop</th>
-										<th ng-click="self.ci_set_sort('grow')"><i class="fa fa-clock-o"></i> Days</th>
-										<th ng-click="self.ci_set_sort('buy')">Buy</th>
-										<th ng-click="self.ci_set_sort('sell')">Sell</th>
-										<th ng-click="self.ci_set_sort(self.cinfo_settings.use_fbp && 'fixed_profit' || 'profit')">g/day</th>
+										<th ng-click="self.ci_set_sort('name')" colspan="2">Crop <span class="sort-indicator" ng-show="self.cinfo_settings.sort=='name'">{{self.cinfo_settings.order ? '↑' : '↓'}}</span></th>
+										<th ng-click="self.ci_set_sort('grow')"><i class="fa fa-clock-o"></i> Days <span class="sort-indicator" ng-show="self.cinfo_settings.sort=='grow'">{{self.cinfo_settings.order ? '↑' : '↓'}}</span></th>
+										<th ng-click="self.ci_set_sort('buy')">Buy <span class="sort-indicator" ng-show="self.cinfo_settings.sort=='buy'">{{self.cinfo_settings.order ? '↑' : '↓'}}</span></th>
+										<th ng-click="self.ci_set_sort('sell')">Sell <span class="sort-indicator" ng-show="self.cinfo_settings.sort=='sell'">{{self.cinfo_settings.order ? '↑' : '↓'}}</span></th>
+										<th ng-click="self.ci_set_sort(self.cinfo_settings.use_fbp && 'fixed_profit' || 'profit')">g/day <span class="sort-indicator" ng-show="self.cinfo_settings.sort=='profit' || self.cinfo_settings.sort=='fixed_profit'">{{self.cinfo_settings.order ? '↑' : '↓'}}</span></th>
 									</tr>
 								</thead>
 								<tbody>
@@ -285,7 +328,7 @@
 							<tr>
 								<th>
 									<i class="fa fa-fw fa-line-chart"></i> Fixed Budget Profit/day
-									<sup><a title="Description of Fixed Budget Profit on Reddit" href="https://www.reddit.com/r/StardewValley/comments/55puw1/crop_planner_v2_released_multiple_years_importing/d93smm8/" target="_blank" rel="noreferrer">[?]</a></sup>
+									<sup><span class="fbp-help" title="Assumes you reinvest all profit back into new seeds each harvest. Gives a better long-term profit-per-day estimate for crops you'll plant repeatedly.">[?]</span></sup>
 								</th>
 								<td>{{self.sidebar.crop.fixed_profit}}g</td>
 							</tr>
@@ -315,17 +358,21 @@
 						
 						<span>Base crop quality chances</span>
 						<div class="chance_scale">
-							<div class="regular" ng-style="{width: self.player.quality_chance(0, 0, true)+'%'}">
-								<div class="percent">{{self.player.quality_chance(0, 0, true)}}%</div>
+							<div class="regular" ng-style="{width: self.player.quality_chance_display(0, 0, true)+'%'}">
+								<div class="percent">{{self.player.quality_chance_display(0, 0, true)}}%</div>
 								<div class="name">Regular</div>
 							</div>
-							<div class="silver" ng-style="{width: self.player.quality_chance(1, 0, true)+'%'}">
-								<div class="percent">{{self.player.quality_chance(1, 0, true)}}%</div>
+							<div class="silver" ng-style="{width: self.player.quality_chance_display(1, 0, true)+'%'}">
+								<div class="percent">{{self.player.quality_chance_display(1, 0, true)}}%</div>
 								<div class="name">Silver</div>
 							</div>
-							<div class="gold" ng-style="{width: self.player.quality_chance(2, 0, true)+'%'}">
-								<div class="percent">{{self.player.quality_chance(2, 0, true)}}%</div>
+							<div class="gold" ng-style="{width: self.player.quality_chance_display(2, 0, true)+'%'}">
+								<div class="percent">{{self.player.quality_chance_display(2, 0, true)}}%</div>
 								<div class="name">Gold</div>
+							</div>
+							<div class="iridium" ng-style="{width: self.player.quality_chance_display(3, 0, true)+'%'}">
+								<div class="percent">{{self.player.quality_chance_display(3, 0, true)}}%</div>
+								<div class="name">Iridium</div>
 							</div>
 						</div>
 					</div>
@@ -351,23 +398,39 @@
 						
 						<br><br>
 						
+						<div class="keyboard-hints">
+							<div class="hint-title"><i class="fa fa-keyboard-o"></i> Keyboard Shortcuts</div>
+							<div class="hint-row"><kbd>←</kbd> <kbd>→</kbd> Change season</div>
+							<div class="hint-row"><kbd>Esc</kbd> Open Crop Info</div>
+							<div class="hint-row"><kbd>`</kbd> Toggle farm view</div>
+						</div>
+						
+						<br>
+						
 						<div class="btn btn-default" ng-click="self.clear_all()"><i class="fa fa-trash"></i> Clear Planner</div>
 					</div>
 					
 					<hr>
 					
-					<h4>Importing & Exporting</h4>
+					<h4>Importing &amp; Exporting</h4>
 					<div class="btn btn-default" ng-click="self.sidebar.import_data()"><i class="fa fa-sign-in"></i> Import</div>
 					<div class="btn btn-default" ng-click="self.sidebar.export_data()"><i class="fa fa-sign-out"></i> Export</div>
 					<br>
 					<br>
-					<div class="btn btn-default" ng-click="self.sidebar.legacy_import_data()"><i class="fa fa-repeat"></i> Import Planner v1 Data</div>
-					
+					<div class="legacy-section">
+						<div class="legacy-toggle" ng-click="self.show_legacy = !self.show_legacy">
+							<i class="fa fa-code-fork"></i> Legacy / v1 Options <i class="fa" ng-class="self.show_legacy ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+						</div>
+						<div ng-show="self.show_legacy" style="margin-top:8px;">
+							<div class="btn btn-default" ng-click="self.sidebar.legacy_import_data()"><i class="fa fa-repeat"></i> Import Planner v1 Data</div>
+							<br><br>
+							<a class="btn btn-default" href="./v1/" target="_blank"><i class="fa fa-code-fork"></i> Open Crop Planner v1</a>
+						</div>
+					</div>
 					
 					<hr>
 					
 					<a class="btn btn-primary" href="http://stardewvalleywiki.com/Stardew_Valley_Wiki" target="_blank" rel="noreferrer"><i class="fa fa-book"></i> Stardew Valley Wiki</a>
-					<a class="btn btn-primary" href="./v1/" target="_blank"><i class="fa fa-code-fork"></i> Crop Planner v1</a>
 				</div>
 			</div>
 			<!-- [/SB_SETTINGS] -->
@@ -391,9 +454,26 @@
 						<div class="row">
 							<div class="col-md-4 col-xs-12">
 								<b>Plant Crop</b><br>
-								<select class="form-control" ng-model="self.newplan.crop_id"
-									ng-options="crop.id as crop.name for crop in self.crops_list | filter:self.planner_valid_crops">
-								</select>
+								<div class="crop-search-wrapper">
+									<input type="text" class="form-control" id="crop-search-input"
+										ng-model="self.crop_search_text"
+										ng-focus="self.crop_search_open = true"
+										ng-blur="self.crop_search_blur()"
+										placeholder="{{self.newplan.crop_id && self.crops[self.newplan.crop_id] ? self.crops[self.newplan.crop_id].name : 'Search crops…'}}"
+										autocomplete="off">
+									<div class="crop-search-dropdown" ng-show="self.crop_search_open">
+										<div class="crop-search-item"
+											ng-repeat="crop in self.crops_list | filter:self.planner_valid_crops | filter:self.crop_search_text | orderBy:['group','name']"
+											ng-mousedown="self.select_crop_search(crop)"
+											ng-class="{'crop-search-selected': crop.id == self.newplan.crop_id}">
+											<img ng-src="{{crop.get_image()}}"> {{crop.name}}
+											<span class="crop-group-label" ng-show="crop.tree">🌳</span>
+										</div>
+										<div class="crop-search-empty" ng-show="!(self.crops_list | filter:self.planner_valid_crops | filter:self.crop_search_text).length">
+											No crops match "{{self.crop_search_text}}"
+										</div>
+									</div>
+								</div>
 							</div>
 							<div class="col-md-2 col-xs-4">
 								<label>
@@ -401,21 +481,62 @@
 									<input class="form-control" type="text" ng-model="self.newplan.amount" ng-keypress="self.add_plan_key(self.cdate, $event)">
 								</label>
 							</div>
-							<div class="col-md-3 col-xs-4">
-								<b>Fertilizer</b><br>
-								<select class="form-control" ng-model="self.newplan.fertilizer" ng-options="fert as fert.name for fert in self.config.fertilizer track by fert.id">
+							<div class="col-md-3 col-xs-8">
+								<b>Location</b><br>
+								<select class="form-control" ng-model="self.cmode" ng-change="self.newplan.irrigated = false">
+									<option value="farm">Farm</option>
+									<option value="greenhouse">Greenhouse</option>
+									<option value="island">Ginger Island</option>
 								</select>
 							</div>
-							<div class="col-md-3 col-xs-4">
+							<div class="col-md-3 col-xs-12">
+								<b>Fertilizer</b><br>
+								<select class="form-control" ng-model="self.newplan.fertilizer"
+									ng-disabled="self.crops[self.newplan.crop_id] && self.crops[self.newplan.crop_id].tree"
+									title="{{(self.crops[self.newplan.crop_id] && self.crops[self.newplan.crop_id].tree) ? 'Fruit trees cannot use fertilizer' : ''}}"
+									ng-options="fert as fert.name for fert in self.config.fertilizer track by fert.id">
+								</select>
+							
+								<div class="checkbox" style="margin-top:8px;" ng-if="self.cmode != 'greenhouse' && (self.newplan.crop_id == 'rice_shoot' || self.newplan.crop_id == 'taro_tuber')">
+									<label>
+										<input type="checkbox" ng-model="self.newplan.irrigated">
+										Irrigated (near water)
+									</label>
+								</div>
+							</div>
+							<div class="col-md-12 col-xs-12 plant-actions">
 								<b></b><br>
 								<div class="btn btn-default" ng-click="self.add_plan(self.cdate)"><i class="fa fa-plus"></i> Plant</div>
 								<div class="btn btn-default" ng-click="self.add_plan(self.cdate, true)" data-toggle="tooltip" data-placement="bottom" title="Auto-replant on day of harvest"><i class="fa fa-calendar"></i> Autoplant</div>
 							</div>
 						</div>
-						<br>
+							<br>
 					</div>
-					
-					<div ng-show="self.cfarm().plans[self.cdate].length">
+
+					<!-- Crop suggestions: shown on any day with no existing plans and at least one valid crop.
+					     Covers both "replanting after a harvest" and "what should I plant here?" at the start of the season.
+					     Regrowable-harvest days are suppressed — those plots are still in use. -->
+					<div class="replant-suggestions"
+						ng-show="!self.calendar_plans(self.cdate).length && !self.has_regrowth_on_day(self.cdate) && self.best_fit_crops(self.cdate, 3).length">
+						<div class="replant-label">
+							<i class="fa fa-leaf"></i>
+							<span ng-show="self.calendar_harvests(self.cdate).length">Suggested replantings</span>
+							<span ng-show="!self.calendar_harvests(self.cdate).length">Suggested crops</span>
+						</div>
+						<div class="replant-chips">
+							<div class="replant-chip"
+								ng-repeat="crop in self.best_fit_crops(self.cdate, 3)"
+								ng-click="self.suggest_crop(crop, self.cdate)"
+								ng-class="{'replant-chip-active': self.newplan.crop_id == crop.id}"
+								title="{{crop.name}} — {{crop.grow}} days to grow">
+								<img ng-src="{{crop.get_image(1)}}">
+								<span class="replant-chip-name">{{crop.name}}</span>
+								<span class="replant-chip-meta">{{crop.grow}}d &middot; {{crop.profit > 0 ? '+' : ''}}{{crop.profit}}g/d</span>
+							</div>
+						</div>
+					</div>
+
+					<div ng-show="self.calendar_plans(self.cdate).length">
 						<div class="panel panel-default">
 							<div class="panel-heading">
 								<h3 class="panel-title"><i class="fa fa-tint"></i> Planting</h3>
@@ -425,22 +546,22 @@
 									<thead>
 										<tr>
 											<th colspan="2">Crop</th>
-											<th>Amount</th>
+<th>Amount</th>
 											<th>Fertilizer</th>
-											<th>Cost</th>
-											<th><i class="fa fa-clock-o"></i> Days</th>
-											<th><i class="fa fa-refresh"></i> Regrows</th>
+											<th class="mobile-hide">Cost</th>
+											<th class="mobile-hide"><i class="fa fa-clock-o"></i> Days</th>
+											<th class="mobile-hide"><i class="fa fa-refresh"></i> Regrows</th>
 											<th width="1"></th>
 											<th width="1"></th>
 										</tr>
 									</thead>
 									<tbody>
-										<tr class="crop" ng-repeat="plan in self.cfarm().plans[self.cdate]">
+										<tr class="crop" ng-repeat="plan in self.calendar_plans(self.cdate)">
 											<td width="1">
 												<img ng-src="{{plan.crop.get_image(1)}}">
 											</td>
 											<td>
-												{{plan.crop.name}}
+												{{plan.crop.name}} <span class="loc_inline">({{plan.get_location_short()}})</span>
 											</td>
 											<td>
 												<span ng-show="self.editplan!=plan">x{{plan.amount}}</span>
@@ -455,9 +576,9 @@
 													<select class="form-control" ng-model="plan.fertilizer" ng-options="fert as fert.name for fert in self.config.fertilizer track by fert.id"></select>
 												</div>
 											</td>
-											<td>-{{plan.get_cost(1)}}g</td>
-											<td>{{plan.get_grow_time()}}</td>
-											<td>{{plan.crop.regrow}}</td>
+											<td class="mobile-hide">-{{plan.get_cost(1)}}g</td>
+											<td class="mobile-hide">{{plan.get_grow_time()}}</td>
+											<td class="mobile-hide">{{plan.crop.regrow}}</td>
 											<td>
 												<div ng-show="self.editplan!=plan" class="btn btn-default" ng-click="self.edit_plan(plan)"><i class="fa fa-pencil"></i></div>
 												<div ng-show="self.editplan==plan" class="btn btn-success" ng-click="self.edit_plan(plan, 1)"><i class="fa fa-save"></i></div>
@@ -469,9 +590,9 @@
 							</div>
 						</div>
 					</div>
-					<div ng-show="!self.cfarm().plans[self.cdate].length" class="text-muted"><i class="fa fa-tint"></i> No planting.<hr></div>
+					<div ng-show="!self.calendar_plans(self.cdate).length" class="text-muted empty-state"><i class="fa fa-tint"></i> Nothing planted on this day.<hr></div>
 					
-					<div ng-show="self.cfarm().harvests[self.cdate].length">
+					<div ng-show="self.calendar_harvests(self.cdate).length">
 						<div class="panel panel-default">
 							<div class="panel-heading">
 								<h3 class="panel-title"><i class="fa fa-pagelines"></i> Harvesting</h3>
@@ -482,18 +603,20 @@
 										<tr>
 											<th colspan="2">Crop</th>
 											<th>Yield</th>
-											<th>Revenue</th>
+											<th class="mobile-hide">Revenue</th>
 											<th>Profit</th>
-											<th><i class="fa fa-refresh"></i> Regrows</th>
+											<th class="mobile-hide"><i class="fa fa-refresh"></i> Regrows</th>
 										</tr>
 									</thead>
 									<tbody>
-										<tr class="crop" ng-repeat="harvest in self.cfarm().harvests[self.cdate]">
+										<tr class="crop" ng-repeat="harvest in self.calendar_harvests(self.cdate)">
 											<td width="1">
 												<img ng-src="{{harvest.crop.get_image()}}">
 											</td>
-											<td>{{harvest.crop.name}}</td>
 											<td>
+											{{harvest.crop.name}} <span class="loc_inline">({{harvest.plan.get_location_short()}})</span>
+										</td>
+<td>
 												<span ng-show="harvest.yield.min==harvest.yield.max">x{{harvest.yield.min}}</span>
 												<span ng-show="harvest.yield.min!=harvest.yield.max">
 													x{{harvest.yield.min}}
@@ -501,7 +624,7 @@
 													x{{harvest.yield.max}}
 												</span>
 											</td>
-											<td>
+											<td class="mobile-hide">
 												<span ng-show="harvest.revenue.min==harvest.revenue.max">+{{harvest.get_revenue(1)}}g</span>
 												<span ng-show="harvest.revenue.min!=harvest.revenue.max">
 													{{harvest.get_revenue(1)}}g
@@ -517,14 +640,14 @@
 													{{harvest.get_profit(1, 1)}}g
 												</span>
 											</td>
-											<td>{{harvest.crop.regrow && harvest.crop.regrow+' days' || ''}}</td>
+											<td class="mobile-hide">{{harvest.crop.regrow && harvest.crop.regrow+' days' || ''}}</td>
 										</tr>
 									</tbody>
 								</table>
 							</div>
 						</div>
 					</div>
-					<div ng-show="!self.cfarm().harvests[self.cdate].length" class="text-muted"><i class="fa fa-pagelines"></i> No harvests.</div>
+					<div ng-show="!self.calendar_harvests(self.cdate).length" class="text-muted empty-state"><i class="fa fa-pagelines"></i> No harvests on this day.</div>
 				</div>
 				<div class="modal-footer">
 					<div class="btn btn-default" data-dismiss="modal"><i class="fa fa-check"></i> Done</div>
@@ -536,13 +659,32 @@
 	
 	
 	<!-- [LICENSE] -->
-	<div class="license">
-		<a href="http://stardewvalley.net/" target="_blank" rel="noreferrer">Stardew Valley</a> (v1.1) © <a href="https://twitter.com/ConcernedApe" target="_blank" rel="noreferrer">ConcernedApe</a>. Unofficial <a href="https://github.com/exnil/crop_planner" target="_blank" rel="noreferrer">crop planner source code</a> made available under the MIT License. 
-		<br>
-		<a href="https://github.com/exnil/crop_planner" target="_blank" rel="noreferrer" title="GitHub Page"><i class="fa fa-github fa-lg"></i></a>
-		&ensp;
-		<a href="https://www.reddit.com/r/StardewValley/comments/55puw1/crop_planner_v2_released_multiple_years_importing/" target="_blank" rel="noreferrer" title="Reddit Thread"><i class="fa fa-reddit-alien fa-lg"></i></a>
+<div class="license">
+	<a href="http://stardewvalley.net/" target="_blank" rel="noreferrer">Stardew Valley</a> (v1.6) ©
+	<a href="https://twitter.com/ConcernedApe" target="_blank" rel="noreferrer">ConcernedApe</a>.
+	<br>
+	Based on Exnil’s <a href="https://github.com/exnil/crop_planner" target="_blank" rel="noreferrer">crop planner source code</a> (MIT).
+	<br>
+	DameOffensive’s
+	<a href="https://github.com/dameoffensive-cloud/crop_planner" target="_blank" rel="noreferrer">source code</a>
+	available under the MIT License.
+	<br>
+	Last updated: March 8, 2026
+</div>
+
+<div class="support-footer">
+	Built with care (and a lot of tinkering).
+	If this planner helped you, consider supporting future updates.
+	<br>
+	<div class="support-button">
+		<script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+		<script>
+			kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'dameoffensive');
+			kofiwidget2.draw();
+		</script>
 	</div>
-	<!-- [/LICENSE] -->
+</div>
+<!-- [/LICENSE] -->
+
 </body>
 </html>

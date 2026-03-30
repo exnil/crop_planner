@@ -1,934 +1,1419 @@
 {
-	"crops": [
-		{
-			"buy": 70,
-			"harvest": {},
-			"id": "amaranth",
-			"index": 299,
-			"name": "Amaranth",
-			"scythe": true,
-			"seasons": [
-				"fall"
-			],
-			"sell": 150,
-			"stages": [
-				1,
-				2,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 700,
-			"harvest": {},
-			"id": "ancient_fruit",
-			"index": 499,
-			"name": "Ancient Fruit",
-			"regrow": 7,
-			"seasons": [
-				"spring",
-				"summer",
-				"fall"
-			],
-			"sell": 550,
-			"stages": [
-				2,
-				7,
-				7,
-				7,
-				5
-			]
-		},
-		{
-			"buy": 30,
-			"harvest": {},
-			"id": "artichoke",
-			"index": 489,
-			"name": "Artichoke",
-			"seasons": [
-				"fall"
-			],
-			"sell": 160,
-			"stages": [
-				2,
-				2,
-				1,
-				2,
-				1
-			]
-		},
-		{
-			"buy": 20,
-			"harvest": {},
-			"id": "beet",
-			"index": 494,
-			"name": "Beet",
-			"seasons": [
-				"fall"
-			],
-			"sell": 100,
-			"stages": [
-				1,
-				1,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 30,
-			"harvest": {},
-			"id": "blue_jazz",
-			"index": 429,
-			"name": "Blue Jazz",
-			"seasons": [
-				"spring"
-			],
-			"sell": 50,
-			"stages": [
-				1,
-				2,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 80,
-			"harvest": {
-				"extra_chance": 0.02,
-				"level_increase": 5,
-				"max": 5,
-				"min": 3
-			},
-			"id": "blueberry",
-			"index": 481,
-			"name": "Blueberry",
-			"regrow": 4,
-			"seasons": [
-				"summer"
-			],
-			"sell": 50,
-			"stages": [
-				1,
-				3,
-				3,
-				4,
-				2
-			]
-		},
-		{
-			"buy": 50,
-			"harvest": {},
-			"id": "bok_choy",
-			"index": 491,
-			"name": "Bok Choy",
-			"seasons": [
-				"fall"
-			],
-			"sell": 80,
-			"stages": [
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 80,
-			"harvest": {},
-			"id": "cauliflower",
-			"index": 474,
-			"name": "Cauliflower",
-			"seasons": [
-				"spring"
-			],
-			"sell": 175,
-			"stages": [
-				1,
-				2,
-				4,
-				4,
-				1
-			]
-		},
-		{
-			"buy": 30,
-			"harvest": {
-				"extra_chance": 0.02,
-				"level_increase": 10,
-				"max": 6,
-				"min": 4
-			},
-			"id": "coffee_bean",
-			"index": 433,
-			"name": "Coffee Bean",
-			"note": "Sold by Travelling Cart for ~2500g",
-			"regrow": 2,
-			"seasons": [
-				"spring",
-				"summer"
-			],
-			"sell": 15,
-			"stages": [
-				1,
-				2,
-				2,
-				3,
-				2
-			]
-		},
-		{
-			"buy": 150,
-			"harvest": {
-				"extra_chance": 0.0,
-				"level_increase": 5,
-				"max": 2,
-				"min": 1
-			},
-			"id": "corn",
-			"index": 487,
-			"name": "Corn",
-			"regrow": 4,
-			"seasons": [
-				"summer",
-				"fall"
-			],
-			"sell": 50,
-			"stages": [
-				2,
-				3,
-				3,
-				3,
-				3
-			]
-		},
-		{
-			"buy": 240,
-			"harvest": {
-				"extra_chance": 0.1,
-				"level_increase": 5,
-				"max": 6,
-				"min": 2
-			},
-			"id": "cranberries",
-			"index": 493,
-			"name": "Cranberries",
-			"regrow": 5,
-			"seasons": [
-				"fall"
-			],
-			"sell": 75,
-			"stages": [
-				1,
-				2,
-				1,
-				1,
-				2
-			]
-		},
-		{
-			"buy": 20,
-			"harvest": {
-				"extra_chance": 0.002,
-				"level_increase": 10,
-				"max": 2,
-				"min": 1
-			},
-			"id": "eggplant",
-			"index": 488,
-			"name": "Eggplant",
-			"regrow": 5,
-			"seasons": [
-				"fall"
-			],
-			"sell": 60,
-			"stages": [
-				1,
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 200,
-			"harvest": {},
-			"id": "fairy_rose",
-			"index": 425,
-			"name": "Fairy Rose",
-			"seasons": [
-				"fall"
-			],
-			"sell": 290,
-			"stages": [
-				1,
-				4,
-				4,
-				3
-			]
-		},
-		{
-			"buy": 40,
-			"harvest": {},
-			"id": "garlic",
-			"index": 476,
-			"name": "Garlic",
-			"seasons": [
-				"spring"
-			],
-			"sell": 60,
-			"stages": [
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 60,
-			"harvest": {
-				"extra_chance": 0.0,
-				"level_increase": 6,
-				"max": 2,
-				"min": 1
-			},
-			"id": "grape",
-			"index": 301,
-			"name": "Grape",
-			"regrow": 3,
-			"seasons": [
-				"fall"
-			],
-			"sell": 80,
-			"stages": [
-				1,
-				1,
-				2,
-				3,
-				3
-			],
-			"trellis": true
-		},
-		{
-			"buy": 60,
-			"harvest": {
-				"extra_chance": 0.0,
-				"level_increase": 6,
-				"max": 2,
-				"min": 1
-			},
-			"id": "green_bean",
-			"index": 473,
-			"name": "Green Bean",
-			"regrow": 3,
-			"seasons": [
-				"spring"
-			],
-			"sell": 40,
-			"stages": [
-				1,
-				1,
-				1,
-				3,
-				4
-			],
-			"trellis": true
-		},
-		{
-			"buy": 60,
-			"harvest": {
-				"extra_chance": 0.0,
-				"level_increase": 6,
-				"max": 2,
-				"min": 1
-			},
-			"id": "hops",
-			"index": 302,
-			"name": "Hops",
-			"regrow": 1,
-			"seasons": [
-				"summer"
-			],
-			"sell": 25,
-			"stages": [
-				1,
-				1,
-				2,
-				3,
-				4
-			],
-			"trellis": true
-		},
-		{
-			"buy": 40,
-			"harvest": {
-				"extra_chance": 0.03,
-				"level_increase": 5,
-				"max": 1,
-				"min": 1
-			},
-			"id": "hot_pepper",
-			"index": 482,
-			"name": "Hot Pepper",
-			"regrow": 3,
-			"seasons": [
-				"summer"
-			],
-			"sell": 40,
-			"stages": [
-				1,
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 70,
-			"harvest": {},
-			"id": "kale",
-			"index": 477,
-			"name": "Kale",
-			"scythe": true,
-			"seasons": [
-				"spring"
-			],
-			"sell": 110,
-			"stages": [
-				1,
-				2,
-				2,
-				1
-			]
-		},
-		{
-			"buy": 80,
-			"harvest": {},
-			"id": "melon",
-			"index": 479,
-			"name": "Melon",
-			"seasons": [
-				"summer"
-			],
-			"sell": 250,
-			"stages": [
-				1,
-				2,
-				3,
-				3,
-				3
-			]
-		},
-		{
-			"buy": 20,
-			"harvest": {},
-			"id": "parsnip",
-			"index": 472,
-			"name": "Parsnip",
-			"seasons": [
-				"spring"
-			],
-			"sell": 35,
-			"stages": [
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 100,
-			"harvest": {},
-			"id": "poppy",
-			"index": 453,
-			"name": "Poppy",
-			"seasons": [
-				"summer"
-			],
-			"sell": 140,
-			"stages": [
-				1,
-				2,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 50,
-			"harvest": {
-				"extra_chance": 0.2,
-				"level_increase": 8,
-				"max": 2,
-				"min": 1
-			},
-			"id": "potato",
-			"index": 475,
-			"name": "Potato",
-			"seasons": [
-				"spring"
-			],
-			"sell": 80,
-			"stages": [
-				1,
-				1,
-				1,
-				2,
-				1
-			]
-		},
-		{
-			"buy": 100,
-			"harvest": {},
-			"id": "pumpkin",
-			"index": 490,
-			"name": "Pumpkin",
-			"seasons": [
-				"fall"
-			],
-			"sell": 320,
-			"stages": [
-				1,
-				2,
-				3,
-				4,
-				3
-			]
-		},
-		{
-			"buy": 40,
-			"harvest": {},
-			"id": "radish",
-			"index": 484,
-			"name": "Radish",
-			"seasons": [
-				"summer"
-			],
-			"sell": 90,
-			"stages": [
-				2,
-				1,
-				2,
-				1
-			]
-		},
-		{
-			"buy": 100,
-			"harvest": {},
-			"id": "red_cabbage",
-			"index": 485,
-			"name": "Red Cabbage",
-			"seasons": [
-				"summer"
-			],
-			"sell": 260,
-			"stages": [
-				2,
-				1,
-				2,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 100,
-			"harvest": {},
-			"id": "rhubarb",
-			"index": 478,
-			"name": "Rhubarb",
-			"seasons": [
-				"spring"
-			],
-			"sell": 220,
-			"stages": [
-				2,
-				2,
-				2,
-				3,
-				4
-			]
-		},
-		{
-			"buy": 400,
-			"harvest": {},
-			"id": "starfruit",
-			"index": 486,
-			"name": "Starfruit",
-			"seasons": [
-				"summer"
-			],
-			"sell": 750,
-			"stages": [
-				2,
-				3,
-				2,
-				3,
-				3
-			]
-		},
-		{
-			"buy": 100,
-			"harvest": {
-				"extra_chance": 0.02,
-				"level_increase": 5,
-				"max": 1,
-				"min": 1
-			},
-			"id": "strawberry",
-			"index": 745,
-			"name": "Strawberry",
-			"regrow": 4,
-			"seasons": [
-				"spring"
-			],
-			"sell": 120,
-			"stages": [
-				1,
-				1,
-				2,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 50,
-			"harvest": {},
-			"id": "summer_spangle",
-			"index": 455,
-			"name": "Summer Spangle",
-			"seasons": [
-				"summer"
-			],
-			"sell": 90,
-			"stages": [
-				1,
-				2,
-				3,
-				2
-			]
-		},
-		{
-			"buy": 125,
-			"harvest": {},
-			"id": "sunflower",
-			"index": 431,
-			"name": "Sunflower",
-			"note": "Cheapest at JojaMart",
-			"seasons": [
-				"summer",
-				"fall"
-			],
-			"sell": 80,
-			"stages": [
-				1,
-				2,
-				3,
-				2
-			]
-		},
-		{
-			"buy": 1000,
-			"harvest": {},
-			"id": "sweet_gem_berry",
-			"index": 347,
-			"name": "Sweet Gem Berry",
-			"seasons": [
-				"fall"
-			],
-			"sell": 3000,
-			"stages": [
-				2,
-				4,
-				6,
-				6,
-				6
-			]
-		},
-		{
-			"buy": 50,
-			"harvest": {
-				"extra_chance": 0.05,
-				"level_increase": 6,
-				"max": 1,
-				"min": 1
-			},
-			"id": "tomato",
-			"index": 480,
-			"name": "Tomato",
-			"regrow": 4,
-			"seasons": [
-				"summer"
-			],
-			"sell": 60,
-			"stages": [
-				2,
-				2,
-				2,
-				2,
-				3
-			]
-		},
-		{
-			"buy": 20,
-			"harvest": {},
-			"id": "tulip",
-			"index": 427,
-			"name": "Tulip",
-			"seasons": [
-				"spring"
-			],
-			"sell": 30,
-			"stages": [
-				1,
-				1,
-				2,
-				2
-			]
-		},
-		{
-			"buy": 10,
-			"harvest": {},
-			"id": "wheat",
-			"index": 483,
-			"name": "Wheat",
-			"scythe": true,
-			"seasons": [
-				"summer",
-				"fall"
-			],
-			"sell": 25,
-			"stages": [
-				1,
-				1,
-				1,
-				1
-			]
-		},
-		{
-			"buy": 60,
-			"harvest": {},
-			"id": "yam",
-			"index": 492,
-			"name": "Yam",
-			"seasons": [
-				"fall"
-			],
-			"sell": 160,
-			"stages": [
-				1,
-				3,
-				3,
-				3
-			]
-		}
-	],
-	"fertilizer": [
-		{
-			"buy": 0,
-			"id": "none",
-			"name": "None"
-		},
-		{
-			"buy": 100,
-			"id": "basic_fertilizer",
-			"name": "Basic Fertilizer"
-		},
-		{
-			"buy": 150,
-			"id": "quality_fertilizer",
-			"name": "Quality Fertilizer"
-		},
-		{
-			"buy": 100,
-			"growth_rate": 0.1,
-			"id": "speed_gro",
-			"name": "Speed-Gro"
-		},
-		{
-			"buy": 150,
-			"growth_rate": 0.25,
-			"id": "delux_speed_gro",
-			"name": "Delux Speed-Gro"
-		}
-	],
-	"events": {
-		"spring": [
-			{
-				"day": 4,
-				"name": "Kent"
-			},
-			{
-				"day": 7,
-				"name": "Lewis"
-			},
-			{
-				"day": 10,
-				"name": "Vincent"
-			},
-			{
-				"day": 13,
-				"name": "Egg Festival",
-				"festival": true
-			},
-			{
-				"day": 14,
-				"name": "Haley"
-			},
-			{
-				"day": 18,
-				"name": "Pam"
-			},
-			{
-				"day": 20,
-				"name": "Shane"
-			},
-			{
-				"day": 24,
-				"name": "Flower Dance",
-				"festival": true
-			},
-			{
-				"day": 26,
-				"name": "Pierre"
-			},
-			{
-				"day": 27,
-				"name": "Emily"
-			}
-		],
-		"summer": [
-			{
-				"day": 4,
-				"name": "Jas"
-			},
-			{
-				"day": 8,
-				"name": "Gus"
-			},
-			{
-				"day": 10,
-				"name": "Maru"
-			},
-			{
-				"day": 11,
-				"name": "Luau",
-				"festival": true
-			},
-			{
-				"day": 13,
-				"name": "Alex"
-			},
-			{
-				"day": 17,
-				"name": "Sam"
-			},
-			{
-				"day": 19,
-				"name": "Demetrius"
-			},
-			{
-				"day": 22,
-				"name": "Dwarf"
-			},
-			{
-				"day": 24,
-				"name": "Willy"
-			},
-			{
-				"day": 28,
-				"name": "Dance of the Moonlight Jellies",
-				"festival": true
-			}
-		],
-		"fall": [
-			{
-				"day": 2,
-				"name": "Penny"
-			},
-			{
-				"day": 5,
-				"name": "Elliot"
-			},
-			{
-				"day": 11,
-				"name": "Jodi"
-			},
-			{
-				"day": 13,
-				"name": "Abigail"
-			},
-			{
-				"day": 15,
-				"name": "Sandy"
-			},
-			{
-				"day": 16,
-				"name": "Stardew Valley Fair",
-				"festival": true
-			},
-			{
-				"day": 18,
-				"name": "Marnie"
-			},
-			{
-				"day": 21,
-				"name": "Robin"
-			},
-			{
-				"day": 24,
-				"name": "George"
-			},
-			{
-				"day": 27,
-				"name": "Spirit's Eve",
-				"festival": true
-			}
-		],
-		"winter": [
-			{
-				"day": 1,
-				"name": "Krobus"
-			},
-			{
-				"day": 3,
-				"name": "Linus"
-			},
-			{
-				"day": 7,
-				"name": "Caroline"
-			},
-			{
-				"day": 8,
-				"name": "Festival of Ice",
-				"festival": true
-			},
-			{
-				"day": 10,
-				"name": "Sebastian"
-			},
-			{
-				"day": 14,
-				"name": "Harvey"
-			},
-			{
-				"day": 17,
-				"name": "Wizard"
-			},
-			{
-				"day": 20,
-				"name": "Evelyn"
-			},
-			{
-				"day": 23,
-				"name": "Leah"
-			},
-			{
-				"day": 25,
-				"name": "Feast of the Winter Star",
-				"festival": true
-			},
-			{
-				"day": 26,
-				"name": "Clint"
-			}
-		]
-	}
+  "crops": [
+    {
+      "buy": 70,
+      "harvest": {},
+      "id": "amaranth",
+      "index": 299,
+      "name": "Amaranth",
+      "scythe": true,
+      "seasons": [
+        "fall"
+      ],
+      "sell": 150,
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 700,
+      "harvest": {},
+      "id": "ancient_fruit",
+      "index": 499,
+      "name": "Ancient Fruit",
+      "regrow": 7,
+      "seasons": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "sell": 550,
+      "stages": [
+        2,
+        7,
+        7,
+        7,
+        5
+      ]
+    },
+    {
+      "buy": 30,
+      "harvest": {},
+      "id": "artichoke",
+      "index": 489,
+      "name": "Artichoke",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 160,
+      "stages": [
+        2,
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {},
+      "id": "beet",
+      "index": 494,
+      "name": "Beet",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 100,
+      "stages": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 30,
+      "harvest": {},
+      "id": "blue_jazz",
+      "index": 429,
+      "name": "Blue Jazz",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 50,
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 80,
+      "harvest": {
+        "extra_chance": 0.02,
+        "level_increase": 5,
+        "max": 5,
+        "min": 3
+      },
+      "id": "blueberry",
+      "index": 481,
+      "name": "Blueberry",
+      "regrow": 4,
+      "seasons": [
+        "summer"
+      ],
+      "sell": 50,
+      "stages": [
+        1,
+        3,
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "buy": 50,
+      "harvest": {},
+      "id": "bok_choy",
+      "index": 491,
+      "name": "Bok Choy",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 80,
+      "stages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 40,
+      "harvest": {},
+      "id": "broccoli",
+      "index": 748,
+      "name": "Broccoli",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 70,
+      "stages": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "regrow": 4,
+      "note": "Seeds not sold (1.6+); obtained from Seed Spots/Raccoon/etc. Buy value set to seed sell price for planning."
+    },
+    {
+      "id": "cactus_seeds",
+      "name": "Cactus (Cactus Fruit)",
+      "buy": 150,
+      "sell": 75,
+      "seasons": [
+        "spring",
+        "summer",
+        "fall",
+        "winter"
+      ],
+      "stages": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "regrow": 3,
+      "greenhouse_only": true,
+      "note": "Can only be grown indoors (Greenhouse/Garden Pot). Takes 12 days to mature, then produces fruit every 3 days.",
+      "harvest": {}
+    },
+    {
+      "buy": 15,
+      "harvest": {},
+      "id": "carrot",
+      "index": 746,
+      "name": "Carrot",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 35,
+      "stages": [
+        1,
+        1,
+        1
+      ],
+      "note": "Seeds not sold (1.6+); obtained from Seed Spots/Raccoon/etc. Buy value set to seed sell price for planning."
+    },
+    {
+      "buy": 80,
+      "harvest": {},
+      "id": "cauliflower",
+      "index": 474,
+      "name": "Cauliflower",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 175,
+      "stages": [
+        1,
+        2,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "buy": 30,
+      "harvest": {
+        "extra_chance": 0.02,
+        "level_increase": 10,
+        "max": 6,
+        "min": 4
+      },
+      "id": "coffee_bean",
+      "index": 433,
+      "name": "Coffee Bean",
+      "note": "Sold by Travelling Cart for ~2500g",
+      "regrow": 2,
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "sell": 15,
+      "stages": [
+        1,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "buy": 150,
+      "harvest": {
+        "extra_chance": 0.0,
+        "level_increase": 5,
+        "max": 2,
+        "min": 1
+      },
+      "id": "corn",
+      "index": 487,
+      "name": "Corn",
+      "regrow": 4,
+      "seasons": [
+        "summer",
+        "fall"
+      ],
+      "sell": 50,
+      "stages": [
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "buy": 240,
+      "harvest": {
+        "extra_chance": 0.1,
+        "level_increase": 5,
+        "max": 6,
+        "min": 2
+      },
+      "id": "cranberries",
+      "index": 493,
+      "name": "Cranberries",
+      "regrow": 5,
+      "seasons": [
+        "fall"
+      ],
+      "sell": 75,
+      "stages": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {
+        "extra_chance": 0.002,
+        "level_increase": 10,
+        "max": 2,
+        "min": 1
+      },
+      "id": "eggplant",
+      "index": 488,
+      "name": "Eggplant",
+      "regrow": 5,
+      "seasons": [
+        "fall"
+      ],
+      "sell": 60,
+      "stages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 200,
+      "harvest": {},
+      "id": "fairy_rose",
+      "index": 425,
+      "name": "Fairy Rose",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 290,
+      "stages": [
+        1,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "buy": 40,
+      "harvest": {},
+      "id": "garlic",
+      "index": 476,
+      "name": "Garlic",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 60,
+      "stages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 60,
+      "harvest": {
+        "extra_chance": 0.0,
+        "level_increase": 6,
+        "max": 2,
+        "min": 1
+      },
+      "id": "grape",
+      "index": 301,
+      "name": "Grape",
+      "regrow": 3,
+      "seasons": [
+        "fall"
+      ],
+      "sell": 80,
+      "stages": [
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      "trellis": true
+    },
+    {
+      "buy": 60,
+      "harvest": {
+        "extra_chance": 0.0,
+        "level_increase": 6,
+        "max": 2,
+        "min": 1
+      },
+      "id": "green_bean",
+      "index": 473,
+      "name": "Green Bean",
+      "regrow": 3,
+      "seasons": [
+        "spring"
+      ],
+      "sell": 40,
+      "stages": [
+        1,
+        1,
+        1,
+        3,
+        4
+      ],
+      "trellis": true
+    },
+    {
+      "buy": 60,
+      "harvest": {
+        "extra_chance": 0.0,
+        "level_increase": 6,
+        "max": 2,
+        "min": 1
+      },
+      "id": "hops",
+      "index": 302,
+      "name": "Hops",
+      "regrow": 1,
+      "seasons": [
+        "summer"
+      ],
+      "sell": 25,
+      "stages": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "trellis": true
+    },
+    {
+      "buy": 40,
+      "harvest": {
+        "extra_chance": 0.03,
+        "level_increase": 5,
+        "max": 1,
+        "min": 1
+      },
+      "id": "hot_pepper",
+      "index": 482,
+      "name": "Hot Pepper",
+      "regrow": 3,
+      "seasons": [
+        "summer"
+      ],
+      "sell": 40,
+      "stages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 70,
+      "harvest": {},
+      "id": "kale",
+      "index": 477,
+      "name": "Kale",
+      "scythe": true,
+      "seasons": [
+        "spring"
+      ],
+      "sell": 110,
+      "stages": [
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "buy": 80,
+      "harvest": {},
+      "id": "melon",
+      "index": 479,
+      "name": "Melon",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 250,
+      "stages": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {},
+      "id": "parsnip",
+      "index": 472,
+      "name": "Parsnip",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 35,
+      "stages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 100,
+      "harvest": {},
+      "id": "poppy",
+      "index": 453,
+      "name": "Poppy",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 140,
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 50,
+      "harvest": {
+        "extra_chance": 0.2,
+        "level_increase": 8,
+        "max": 2,
+        "min": 1
+      },
+      "id": "potato",
+      "index": 475,
+      "name": "Potato",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 80,
+      "stages": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {},
+      "id": "powdermelon",
+      "index": 749,
+      "name": "Powdermelon",
+      "seasons": [
+        "winter"
+      ],
+      "sell": 60,
+      "stages": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "Seeds not sold (1.6+); obtained from Seed Spots/Raccoon/etc. Buy value set to seed sell price for planning."
+    },
+    {
+      "buy": 100,
+      "harvest": {},
+      "id": "pumpkin",
+      "index": 490,
+      "name": "Pumpkin",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 320,
+      "stages": [
+        1,
+        2,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "buy": 40,
+      "harvest": {},
+      "id": "radish",
+      "index": 484,
+      "name": "Radish",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 90,
+      "stages": [
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "buy": 100,
+      "harvest": {},
+      "id": "red_cabbage",
+      "index": 485,
+      "name": "Red Cabbage",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 260,
+      "stages": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 100,
+      "harvest": {},
+      "id": "rhubarb",
+      "index": 478,
+      "name": "Rhubarb",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 220,
+      "stages": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "rice_shoot",
+      "name": "Rice Shoot (Unmilled Rice)",
+      "buy": 33,
+      "sell": 33,
+      "seasons": [
+        "spring"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "regrow": 0,
+      "note": "Base growth 8 days (6 if irrigated/near water). Planner assumes 8 days.",
+      "harvest": {}
+    },
+    {
+      "buy": 400,
+      "harvest": {},
+      "id": "starfruit",
+      "index": 486,
+      "name": "Starfruit",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 750,
+      "stages": [
+        2,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "buy": 100,
+      "harvest": {
+        "extra_chance": 0.02,
+        "level_increase": 5,
+        "max": 1,
+        "min": 1
+      },
+      "id": "strawberry",
+      "index": 745,
+      "name": "Strawberry",
+      "regrow": 4,
+      "seasons": [
+        "spring"
+      ],
+      "sell": 120,
+      "stages": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 50,
+      "harvest": {},
+      "id": "summer_spangle",
+      "index": 455,
+      "name": "Summer Spangle",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 90,
+      "stages": [
+        1,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {},
+      "id": "summer_squash",
+      "index": 747,
+      "name": "Summer Squash",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 45,
+      "stages": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "regrow": 3,
+      "note": "Seeds not sold (1.6+); obtained from Seed Spots/Raccoon/etc. Buy value set to seed sell price for planning."
+    },
+    {
+      "buy": 125,
+      "harvest": {},
+      "id": "sunflower",
+      "index": 431,
+      "name": "Sunflower",
+      "note": "Cheapest at JojaMart",
+      "seasons": [
+        "summer",
+        "fall"
+      ],
+      "sell": 80,
+      "stages": [
+        1,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "buy": 1000,
+      "harvest": {},
+      "id": "sweet_gem_berry",
+      "index": 347,
+      "name": "Sweet Gem Berry",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 3000,
+      "stages": [
+        2,
+        4,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "taro_tuber",
+      "name": "Taro Tuber (Taro Root)",
+      "buy": 100,
+      "sell": 100,
+      "seasons": [
+        "summer"
+      ],
+      "stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "regrow": 0,
+      "note": "Base growth 10 days (7 if irrigated/near water). Summer in the Valley; all seasons on Ginger Island. Planner assumes 10 days.",
+      "harvest": {}
+    },
+    {
+      "id": "tea_sapling",
+      "name": "Tea Sapling (Tea Bush)",
+      "buy": 50,
+      "sell": 50,
+      "seasons": [
+        "spring",
+        "summer",
+        "fall",
+        "winter"
+      ],
+      "stages": [
+        20
+      ],
+      "regrow": 1,
+      "note": "Matures in 20 days. Produces 1 Tea Leaves each day on days 22\u201328 of Spring/Summer/Fall (and Winter if indoors).",
+      "harvest": {}
+    },
+    {
+      "buy": 50,
+      "harvest": {
+        "extra_chance": 0.05,
+        "level_increase": 6,
+        "max": 1,
+        "min": 1
+      },
+      "id": "tomato",
+      "index": 480,
+      "name": "Tomato",
+      "regrow": 4,
+      "seasons": [
+        "summer"
+      ],
+      "sell": 60,
+      "stages": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "buy": 20,
+      "harvest": {},
+      "id": "tulip",
+      "index": 427,
+      "name": "Tulip",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 30,
+      "stages": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "buy": 10,
+      "harvest": {},
+      "id": "wheat",
+      "index": 483,
+      "name": "Wheat",
+      "scythe": true,
+      "seasons": [
+        "summer",
+        "fall"
+      ],
+      "sell": 25,
+      "stages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "buy": 60,
+      "harvest": {},
+      "id": "yam",
+      "index": 492,
+      "name": "Yam",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 160,
+      "stages": [
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "fiber_seeds",
+      "name": "Fiber Seeds",
+      "buy": 2,
+      "sell": 2,
+      "seasons": [
+        "spring",
+        "summer",
+        "fall",
+        "winter"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "note": "Crafted (5 Mixed Seeds + 5 Fiber + 5 Sap). Grows in 7 days in any season. Yields ~1-3 Fiber.",
+      "harvest": {}
+    },
+    {
+      "id": "spring_seeds",
+      "name": "Spring Seeds",
+      "buy": 1,
+      "sell": 35,
+      "seasons": [
+        "spring"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "harvest": {
+        "min": 1,
+        "max": 3,
+        "level_increase": 7
+      },
+      "wild": true,
+      "note": "Crafted from Spring forage. Grows in 7 days. Yields random Spring forage (avg ~35g)."
+    },
+    {
+      "id": "summer_seeds",
+      "name": "Summer Seeds",
+      "buy": 1,
+      "sell": 80,
+      "seasons": [
+        "summer"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "harvest": {
+        "min": 1,
+        "max": 3,
+        "level_increase": 7
+      },
+      "wild": true,
+      "note": "Crafted from Summer forage. Grows in 7 days. Yields random Summer forage (avg ~80g)."
+    },
+    {
+      "id": "fall_seeds",
+      "name": "Fall Seeds",
+      "buy": 1,
+      "sell": 78,
+      "seasons": [
+        "fall"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "harvest": {
+        "min": 1,
+        "max": 3,
+        "level_increase": 7
+      },
+      "wild": true,
+      "note": "Crafted from Fall forage. Grows in 7 days. Yields random Fall forage (avg ~78g)."
+    },
+    {
+      "id": "winter_seeds",
+      "name": "Winter Seeds",
+      "buy": 1,
+      "sell": 30,
+      "seasons": [
+        "winter"
+      ],
+      "stages": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "harvest": {
+        "min": 1,
+        "max": 3,
+        "level_increase": 7
+      },
+      "wild": true,
+      "note": "Crafted from Winter forage. Grows in 7 days. Yields random Winter forage (avg ~30g)."
+    },
+    {
+      "id": "qi_beans",
+      "name": "Qi Beans",
+      "buy": 1,
+      "sell": 1,
+      "seasons": [
+        "spring",
+        "summer",
+        "fall",
+        "winter"
+      ],
+      "stages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Dropped by monsters during 'Extended Family' special order. Grows in 4 days into Qi Fruit. Used for Qi Gem exchange. Not suggested by planner (event-only availability). Add images/seeds/qi_beans.png and images/crops/qi_beans.png.",
+      "harvest": {},
+      "no_suggest": true
+    },
+    {
+      "buy": 2000,
+      "harvest": {},
+      "id": "apricot_tree",
+      "index": 750,
+      "name": "Apricot Tree",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 50,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 3400,
+      "harvest": {},
+      "id": "cherry_tree",
+      "index": 751,
+      "name": "Cherry Tree",
+      "seasons": [
+        "spring"
+      ],
+      "sell": 80,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 4000,
+      "harvest": {},
+      "id": "orange_tree",
+      "index": 752,
+      "name": "Orange Tree",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 100,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 6000,
+      "harvest": {},
+      "id": "peach_tree",
+      "index": 753,
+      "name": "Peach Tree",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 140,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 4000,
+      "harvest": {},
+      "id": "apple_tree",
+      "index": 754,
+      "name": "Apple Tree",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 100,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 6000,
+      "harvest": {},
+      "id": "pomegranate_tree",
+      "index": 755,
+      "name": "Pomegranate Tree",
+      "seasons": [
+        "fall"
+      ],
+      "sell": 140,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round in Greenhouse/Ginger Island). No fertilizer."
+    },
+    {
+      "buy": 130,
+      "harvest": {},
+      "id": "mango_tree",
+      "index": 756,
+      "name": "Mango Tree",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 130,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round on Ginger Island / in Greenhouse). Not sold at Pierre; obtained on Ginger Island (Island Trader / Golden Coconut). No fertilizer."
+    },
+    {
+      "buy": 150,
+      "harvest": {},
+      "id": "banana_tree",
+      "index": 757,
+      "name": "Banana Tree",
+      "seasons": [
+        "summer"
+      ],
+      "sell": 150,
+      "stages": [
+        28
+      ],
+      "regrow": 1,
+      "tree": true,
+      "note": "Fruit tree. Takes 28 days to mature. Produces daily in-season (year-round on Ginger Island / in Greenhouse). Not sold at Pierre; obtained on Ginger Island (Island Trader / Golden Coconut). No fertilizer."
+    }
+  ],
+  "fertilizer": [
+    {
+      "buy": 0,
+      "id": "none",
+      "name": "None"
+    },
+    {
+      "buy": 100,
+      "id": "basic_fertilizer",
+      "name": "Basic Fertilizer"
+    },
+    {
+      "buy": 150,
+      "id": "quality_fertilizer",
+      "name": "Quality Fertilizer"
+    },
+    {
+      "buy": 100,
+      "growth_rate": 0.1,
+      "id": "speed_gro",
+      "name": "Speed-Gro"
+    },
+    {
+      "buy": 150,
+      "growth_rate": 0.25,
+      "id": "deluxe_speed_gro",
+      "name": "Deluxe Speed-Gro"
+    },
+    {
+      "buy": 0,
+      "growth_rate": 0.33,
+      "id": "hyper_speed_gro",
+      "name": "Hyper Speed-Gro",
+      "note": "Crafted (3 Bone Fragments + 1 Radioactive Ore). No shop price."
+    },
+    {
+      "buy": 0,
+      "id": "deluxe_fertilizer",
+      "name": "Deluxe Fertilizer",
+      "note": "Crafted (30 Fiber + 1 Iridium Ore). No shop price. Increases gold/iridium quality chance."
+    }
+  ],
+  "events": {
+    "spring": [
+      {
+        "day": 4,
+        "name": "Kent"
+      },
+      {
+        "day": 7,
+        "name": "Lewis"
+      },
+      {
+        "day": 10,
+        "name": "Vincent"
+      },
+      {
+        "day": 13,
+        "name": "Egg Festival",
+        "festival": true
+      },
+      {
+        "day": 14,
+        "name": "Haley"
+      },
+      {
+        "day": 15,
+        "name": "Desert Festival",
+        "festival": true
+      },
+      {
+        "day": 16,
+        "name": "Desert Festival",
+        "festival": true
+      },
+      {
+        "day": 17,
+        "name": "Desert Festival",
+        "festival": true
+      },
+      {
+        "day": 18,
+        "name": "Pam"
+      },
+      {
+        "day": 20,
+        "name": "Shane"
+      },
+      {
+        "day": 24,
+        "name": "Flower Dance",
+        "festival": true
+      },
+      {
+        "day": 26,
+        "name": "Pierre"
+      },
+      {
+        "day": 27,
+        "name": "Emily"
+      }
+    ],
+    "summer": [
+      {
+        "day": 4,
+        "name": "Jas"
+      },
+      {
+        "day": 8,
+        "name": "Gus"
+      },
+      {
+        "day": 10,
+        "name": "Maru"
+      },
+      {
+        "day": 11,
+        "name": "Luau",
+        "festival": true
+      },
+      {
+        "day": 13,
+        "name": "Alex"
+      },
+      {
+        "day": 17,
+        "name": "Sam"
+      },
+      {
+        "day": 19,
+        "name": "Demetrius"
+      },
+      {
+        "day": 20,
+        "name": "Trout Derby",
+        "festival": true
+      },
+      {
+        "day": 21,
+        "name": "Trout Derby",
+        "festival": true
+      },
+      {
+        "day": 22,
+        "name": "Dwarf"
+      },
+      {
+        "day": 24,
+        "name": "Willy"
+      },
+      {
+        "day": 26,
+        "name": "Leo"
+      },
+      {
+        "day": 28,
+        "name": "Dance of the Moonlight Jellies",
+        "festival": true
+      }
+    ],
+    "fall": [
+      {
+        "day": 2,
+        "name": "Penny"
+      },
+      {
+        "day": 5,
+        "name": "Elliot"
+      },
+      {
+        "day": 11,
+        "name": "Jodi"
+      },
+      {
+        "day": 13,
+        "name": "Abigail"
+      },
+      {
+        "day": 15,
+        "name": "Sandy"
+      },
+      {
+        "day": 16,
+        "name": "Stardew Valley Fair",
+        "festival": true
+      },
+      {
+        "day": 18,
+        "name": "Marnie"
+      },
+      {
+        "day": 21,
+        "name": "Robin"
+      },
+      {
+        "day": 24,
+        "name": "George"
+      },
+      {
+        "day": 27,
+        "name": "Spirit's Eve",
+        "festival": true
+      }
+    ],
+    "winter": [
+      {
+        "day": 1,
+        "name": "Krobus"
+      },
+      {
+        "day": 3,
+        "name": "Linus"
+      },
+      {
+        "day": 7,
+        "name": "Caroline"
+      },
+      {
+        "day": 8,
+        "name": "Festival of Ice",
+        "festival": true
+      },
+      {
+        "day": 10,
+        "name": "Sebastian"
+      },
+      {
+        "day": 12,
+        "name": "SquidFest",
+        "festival": true
+      },
+      {
+        "day": 13,
+        "name": "SquidFest",
+        "festival": true
+      },
+      {
+        "day": 14,
+        "name": "Harvey"
+      },
+      {
+        "day": 15,
+        "name": "Night Market",
+        "festival": true
+      },
+      {
+        "day": 16,
+        "name": "Night Market",
+        "festival": true
+      },
+      {
+        "day": 17,
+        "name": "Night Market",
+        "festival": true
+      },
+      {
+        "day": 17,
+        "name": "Wizard"
+      },
+      {
+        "day": 20,
+        "name": "Evelyn"
+      },
+      {
+        "day": 23,
+        "name": "Leah"
+      },
+      {
+        "day": 25,
+        "name": "Feast of the Winter Star",
+        "festival": true
+      },
+      {
+        "day": 26,
+        "name": "Clint"
+      }
+    ]
+  },
+  "updated_at": "2026-02-08"
 }
